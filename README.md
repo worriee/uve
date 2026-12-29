@@ -1,7 +1,7 @@
 # Ultimate Vibe Experience (UVE)
 
 <p align="center">
-  <img src="https://badgen.net/badge/Template%20Version/V10.5/blue" height="30" alt="Template V10.5"/>
+  <img src="https://badgen.net/badge/Template%20Version/V11.0/blue" height="30" alt="Template V11.0"/>
   <img src="https://badgen.net/badge/AI%20Personas/8/red" height="30" alt="AI Personas 8"/>
   <img src="https://badgen.net/badge/Memory%20Layers/6/purple" height="30" alt="Memory Layers 6"/>
   <img src="https://badgen.net/badge/License/MIT/green" height="30" alt="License MIT"/>
@@ -24,19 +24,23 @@
 <details>
 <summary>Show Updates</summary>
 
-1. **Consolidated project state + findings lifecycle (10.5):** Entry docs are now compressed critical-rule indexes with § cross-references and expose `archives/` as an on-demand second source after active logs for persistent or recurring bugs; with no archived match, fix independently. Findings-logging personas (`-d`, `-r`, `-s`, `-t`) enforce log → present/STOP → explicit approval → fix/verify → update log in the same reply, marking unresolved findings in Section 1 with a status line. Step checkpoints and behavior learning live in `instructions.md`. Installer and `-update` preserve existing root `AGENTS.md`/`CLAUDE.md` content above `---` and append the UVE entry doc below. Project state is consolidated into `project.md` §§0–6: §5 Directory Tree and §6 File Descriptions (`Path | Purpose | Why Relevant`). The old §5 Relevant Files section is removed and its rows merge into §6's Why Relevant column; the standalone codebase-sync flag is removed and `-setup` is now `-init` → `-context`. `-context` refreshes `project.md` §§1–6 and `behavior.md` by scanning the current directory tree and file descriptions while skipping gitignored paths (no git history scan) and always updates Last Checkpoint (§0). 2-step checkpoints pre-read `project.md` §§0–6 and `behavior.md`, update §§1–4 only where facts change, and refresh §§5–6 from current non-gitignored files; if any `project.md` section §§1–6 changed (including a §§5–6 refresh), §0 Last Checkpoint is updated via Mandatory Timestamp, while no `project.md` change leaves §0 untouched. `project_memory.md` and `codebase.md` are retired; `-update` normalizes existing `project.md` layouts, migrates legacy content (including moved §5 Relevant Files rows) into §§0–6, and deletes old files plus their backups only after clean zero-loss verification, otherwise keeping them with an unmatched report and asking once.
+1. **Any-persona checkpoint writes (11.0):** Step-counter checkpoint updates to `project.md` and `behavior.md` are now allowed only for the main chat, under any persona including read-only and plan personas. Persona read-only rules now cover project and task files only, so checkpoint writes and visible `step`/`(learned)` tags always work. Subagents never edit `project.md` or `behavior.md`; the main chat folds their work in at the next checkpoint. Finding logs stay flag-only, and Plan-mode `(pending)`/`(learned)` behavior is unchanged.
 
 ---
 
-2. **Step checkpoints + learned behavior (10.0):** Every visible reply now ends with `step: N` and every 2nd step runs a lightweight checkpoint. Checkpoints keep `project.md` and `behavior.md` current; blocked writes in Plan mode surface as `(pending)`, and behavior writes as `(learned)`. New `behavior.md` stores learned user preferences, patterns, slang, and wording with confidence scores. `-setup` is cleanly limited to `-init` → `-context`. Old tone-mirroring and context-loss re-read rules were removed, and obsolete `project.md` sections were dropped.
+2. **Consolidated project state + findings lifecycle (10.5):** Entry docs are now compressed critical-rule indexes with § cross-references and expose `archives/` as an on-demand second source after active logs for persistent or recurring bugs; with no archived match, fix independently. Findings-logging personas (`-d`, `-r`, `-s`, `-t`) enforce log → present/STOP → explicit approval → fix/verify → update log in the same reply, marking unresolved findings in Section 1 with a status line. Step checkpoints and behavior learning live in `instructions.md`. Installer and `-update` preserve existing root `AGENTS.md`/`CLAUDE.md` content above `---` and append the UVE entry doc below. Project state is consolidated into `project.md` §§0–6: §5 Directory Tree and §6 File Descriptions (`Path | Purpose | Why Relevant`). The old §5 Relevant Files section is removed and its rows merge into §6's Why Relevant column; the standalone codebase-sync flag is removed and `-setup` is now `-init` → `-context`. `-context` refreshes `project.md` §§1–6 and `behavior.md` by scanning the current directory tree and file descriptions while skipping gitignored paths (no git history scan) and always updates Last Checkpoint (§0). 2-step checkpoints pre-read `project.md` §§0–6 and `behavior.md`, update §§1–4 only where facts change, and refresh §§5–6 from current non-gitignored files; if any `project.md` section §§1–6 changed (including a §§5–6 refresh), §0 Last Checkpoint is updated via Mandatory Timestamp, while no `project.md` change leaves §0 untouched. `project_memory.md` and `codebase.md` are retired; `-update` normalizes existing `project.md` layouts, migrates legacy content (including moved §5 Relevant Files rows) into §§0–6, and deletes old files plus their backups only after clean zero-loss verification, otherwise keeping them with an unmatched report and asking once.
 
 ---
 
-3. **One-command installer + MIT license (9.0):** Added `install.sh` and `install.cmd` so you no longer copy folders by hand. Clone, run the installer, pick a template, paste your project path — it copies the folder, moves the root files, and adds them to your `.gitignore`, creating one if missing. It stops instead of overwriting an existing install, and runs on Linux, macOS, and Windows. The repo is now MIT-licensed: free to use, modify, and share.
+3. **Step checkpoints + learned behavior (10.0):** Every visible reply now ends with `step: N` and every 2nd step runs a lightweight checkpoint. Checkpoints keep `project.md` and `behavior.md` current; blocked writes in Plan mode surface as `(pending)`, and behavior writes as `(learned)`. New `behavior.md` stores learned user preferences, patterns, slang, and wording with confidence scores. `-setup` is cleanly limited to `-init` → `-context`. Old tone-mirroring and context-loss re-read rules were removed, and obsolete `project.md` sections were dropped.
 
 ---
 
-4. **Antigravity CLI template (8.0):** Added a native `.agents/` template so the workflow runs on `agy`. Same 8 personas, same flags, same memory system — nothing dropped.
+4. **One-command installer + MIT license (9.0):** Added `install.sh` and `install.cmd` so you no longer copy folders by hand. Clone, run the installer, pick a template, paste your project path — it copies the folder, moves the root files, and adds them to your `.gitignore`, creating one if missing. It stops instead of overwriting an existing install, and runs on Linux, macOS, and Windows. The repo is now MIT-licensed: free to use, modify, and share.
+
+---
+
+5. **Antigravity CLI template (8.0):** Added a native `.agents/` template so the workflow runs on `agy`. Same 8 personas, same flags, same memory system — nothing dropped.
 
 </details>
 
@@ -232,6 +236,7 @@ Every 2nd step (2, 4, 6…) checks `project.md` and `behavior.md` before replyin
 - Files listed in `.gitignore` are skipped in the folder tree and file descriptions; never read or include them. Required rules and docs are still read.
 - If `project.md` changed, update its `Last Checkpoint` time. If nothing changed, leave it alone. `-context` always updates it.
 - Always update `behavior.md`: reuse a matching bullet or add a new one, never duplicate.
+- Any persona may write checkpoint updates to `project.md` and `behavior.md` and show `step`/`(learned)` tags; read-only rules apply only to project files, not these checkpoint files. Subagents never write these files — the main chat saves their work at the next checkpoint.
 
 In Plan mode, if a checkpoint cannot write, add `(pending)` to the next reply's step tag. If `behavior.md` changed, add `(learned)`. Both together: `step: N (pending, learned)`.
 

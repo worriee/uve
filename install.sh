@@ -3,7 +3,7 @@
 # Windows CMD / PowerShell / double-click: use install.cmd instead.
 set -euo pipefail
 
-REPO="https://github.com/worriee/uveworkflow.git"
+REPO="https://github.com/worriee/uve.git"
 TMP=""
 MERGE_TMP=""
 
@@ -24,8 +24,8 @@ if [ -n "${UVE_SRC:-}" ]; then
   [ -d "$SRC" ] || die "UVE_SRC is not a directory: $SRC"
 else
   TMP="$(mktemp -d)"
-  SRC="$TMP/uveworkflow"
-  say "Cloning uveworkflow..."
+  SRC="$TMP/uve"
+  say "Cloning uve..."
   git clone --depth 1 "$REPO" "$SRC" >/dev/null || die "git clone failed. Check your network."
 fi
 
@@ -145,4 +145,4 @@ say ""
 say "Done. $LABEL installed."
 say "Next: open $dest in your agent and run -setup"
 say ""
-say "Thanks for using uveworkflow template! :> -julry"
+say "Thanks for using uve template! :> -julry"
